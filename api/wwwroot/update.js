@@ -7,8 +7,10 @@ if (userData) {
     document.getElementById('up-password').value = user.password;
 }
 else {
+    //window.location.href is set, not called: how should the page go to Home.html?
     window.location.href('Home.html');
 }
+//In JavaScript, function names are camelCase: update
 const Update = async () => {
     const upUser = {
         name: document.getElementById('up-name').value,

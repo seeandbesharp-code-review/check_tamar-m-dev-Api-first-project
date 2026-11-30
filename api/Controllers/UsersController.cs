@@ -8,6 +8,7 @@ namespace Controllers
     public class UsersController : ControllerBase
     {
         IUserService userService;
+        //The assignment asks the users controller to use the password service too: which IPasswordService do you call here to check the password?
         public UsersController(IUserService userService)
         {
             this.userService = userService;
@@ -34,6 +35,7 @@ namespace Controllers
                 return BadRequest("the password is not strong enough");
             return CreatedAtAction(nameof(Get), new { id = createUser.Id }, createUser);
         }
+        //The assignment asks a login with a wrong password to return 204: here it returns NotFound(), so change it to NoContent()
         [HttpPost("login")]
         public async Task<ActionResult<User>> Post([FromBody] logUser logUser)
         {

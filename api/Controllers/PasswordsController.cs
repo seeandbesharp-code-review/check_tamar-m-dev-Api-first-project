@@ -12,6 +12,7 @@ namespace Controllers
             this.PS = PS;
         }
         [HttpPost]
+        //The assignment asks every public controller method to be async and return Task or Task<T>: make this method async
         public ActionResult<int> Post([FromBody] string password)
         {
             int score = PS.CheckPassword(password);
