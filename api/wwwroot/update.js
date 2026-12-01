@@ -7,9 +7,9 @@ if (userData) {
     document.getElementById('up-password').value = user.password;
 }
 else {
-    window.location.href('Home.html');
+    window.location.href= "Home.html";
 }
-const Update = async () => {
+const update = async () => {
     const upUser = {
         name: document.getElementById('up-name').value,
         email: document.getElementById('up-email').value,

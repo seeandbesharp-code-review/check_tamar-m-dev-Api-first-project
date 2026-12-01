@@ -4,9 +4,9 @@ namespace service
 {
     public class PasswordService : IPasswordService
     {
-        public int CheckPassword(string password)
+        public Task<int> CheckPassword(string password)
         {
-            return Core.EvaluatePassword(password).Score;
+            return Task.FromResult(Core.EvaluatePassword(password).Score);
         }
     }
 }

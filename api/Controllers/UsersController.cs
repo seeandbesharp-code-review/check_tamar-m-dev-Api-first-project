@@ -11,10 +11,12 @@ namespace Controllers
     {
         IUserService userService;
         IMapper mapper;
-        public UsersController(IUserService userService, IMapper mapper)
+        IPasswordService passwordService;
+        public UsersController(IUserService userService, IMapper mapper, IPasswordService passwordService)
         {
             this.userService = userService;
             this.mapper = mapper;
+            this.passwordService = passwordService;
         }
 
         // GET api/<UsersController>/5
@@ -35,9 +37,10 @@ namespace Controllers
         public async Task<ActionResult<DtoUserById>> Post([FromBody] DtoUserById dtoUser)
         {
             User user = mapper.Map<DtoUserById, User>(dtoUser);
-            User createUser = await userService.CreateUser(user);
-            if (createUser == null)
+            int passwordScore = await passwordService.CheckPassword(user.Password);
+            if (passwordScore < 3)
                 return BadRequest("the password is not strong enough");
+            User createUser = await userService.CreateUser(user);
             DtoUserById dtoUserById = mapper.Map<User, DtoUserById>(createUser);
             return CreatedAtAction(nameof(Get), new { id = createUser.Id }, dtoUserById);
         }
@@ -47,27 +50,22 @@ namespace Controllers
             User logUser = mapper.Map<DtoLoginUser, User>(dtoLoginUser);
             User user = await userService.LoginUser(logUser);
             DtoUser dtoLogin = mapper.Map<User, DtoUser>(user);
-            if (dtoLogin != null)
+            if (user != null)
             {
                 return Ok(dtoLogin);
             }
-            return NotFound();
+            return NoContent();
         }
 
         [HttpPut("{id}")]
         public async Task<ActionResult> Put(int id, [FromBody] DtoUserById dtoUser)
         {
             User user = mapper.Map<DtoUser, User>(dtoUser);
-            user.Id = id;
-            try
-            {
-                await userService.ChangeUser(user);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            return NoContent();
+            int passwordScore = await passwordService.CheckPassword(user.Password);
+            if (passwordScore < 3)
+                return BadRequest("the password is not strong enough");
+            await userService.ChangeUser(user);
+            return Ok();
         }
     }
 }

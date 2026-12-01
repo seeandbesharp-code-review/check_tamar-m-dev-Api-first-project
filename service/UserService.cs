@@ -17,11 +17,6 @@ namespace service
 
         public async Task<User> CreateUser(User user)
         {
-            int score = Core.EvaluatePassword(user.Password).Score;
-            if (score < 3)
-            {
-                return null;
-            }
             return await userData.CreateUser(user);
         }
 
@@ -32,11 +27,6 @@ namespace service
 
         public async Task ChangeUser(User user)
         {
-            int score = Core.EvaluatePassword(user.Password).Score;
-            if (score < 3)
-            {
-                throw new Exception("bad password");
-            }
             await userData.ChangeUser(user);
         }
     }

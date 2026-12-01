@@ -1,4 +1,4 @@
-﻿const CheckPass = async () => {
+﻿const checkPass = async () => {
     const password = document.getElementById('reg-password').value;
     if (password != 0) {
         const passResponse = await fetch('api/passwords', {
@@ -21,7 +21,7 @@
         }
     }
 };
-const Register = async () => {
+const register = async () => {
     const user = {
         name: document.getElementById('reg-name').value,
         email: document.getElementById('reg-email').value,
@@ -42,7 +42,7 @@ const Register = async () => {
         alert("ההרשמה לא הצליחה")
     }
 }
-const Login = async () => {
+const login = async () => {
     const user = {
         email: document.getElementById('log-email').value,
         password: document.getElementById('log-password').value
@@ -53,7 +53,7 @@ const Login = async () => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(user)
         })
-        if (response.ok) {
+        if (response.status === 200) {
             alert("נכנסת בהצלחה")
             const logUser = await response.json();
             sessionStorage.setItem("logUser", JSON.stringify(logUser));

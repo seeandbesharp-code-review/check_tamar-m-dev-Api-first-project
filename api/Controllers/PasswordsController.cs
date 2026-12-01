@@ -12,9 +12,9 @@ namespace Controllers
             this.PS = PS;
         }
         [HttpPost]
-        public ActionResult<int> Post([FromBody] string password)
+        public async Task<ActionResult<int>> Post([FromBody] string password)
         {
-            int score = PS.CheckPassword(password);
+            int score = await PS.CheckPassword(password);
             return Ok(score);
         }
     }

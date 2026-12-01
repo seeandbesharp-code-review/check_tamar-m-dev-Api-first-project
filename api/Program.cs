@@ -19,6 +19,7 @@ namespace api
             builder.Services.AddSwaggerGen();
             builder.Services.AddOpenApi();
             builder.Services.AddDbContext<my_shopContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")),ServiceLifetime.Transient);
+            builder.Services.AddScoped<IPasswordService, PasswordService>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IPasswordService, PasswordService>();
