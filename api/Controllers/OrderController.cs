@@ -1,4 +1,6 @@
-﻿using entiti;
+﻿using AutoMapper;
+using DTOs;
+using entiti;
 using Microsoft.AspNetCore.Mvc;
 using service;
 
@@ -9,29 +11,34 @@ namespace Controllers
     public class OrderController : ControllerBase
     {
         IOrderService orderService;
-        public OrderController(IOrderService orderService)
+        IMapper mapper;
+        public OrderController(IOrderService orderService, IMapper mapper)
         {
             this.orderService = orderService;
+            this.mapper = mapper;
         }
         // GET api/<OrderController>/5
         [HttpGet("{id}")]
-        public async Task<ActionResult> Get(int id)
+        public async Task<ActionResult<DtoOrderPresentation>> Get(int id)
         {
             Order order = await orderService.GetOrderById(id);
-            if (order != null)
+            DtoOrderPresentation dtoOrder = mapper.Map<Order, DtoOrderPresentation>(order);
+            if (dtoOrder != null)
             {
-                return Ok(order);
+                return Ok(dtoOrder);
             }
             return NotFound();
         }
         // POST api/<OrderController>
         [HttpPost]
-        public async Task<ActionResult<Order>> Post([FromBody] Order order)
+        public async Task<ActionResult<DtoOrderPresentation>> Post([FromBody] DtoOrderForCreate dtoOrder)
         {
+            Order order = mapper.Map<DtoOrderForCreate, Order>(dtoOrder);
             Order createOrder = await orderService.CreateOrder(order);
             if (createOrder == null)
                 return BadRequest("the order could not be created");
-            return CreatedAtAction(nameof(Get), new { id = createOrder.Id }, createOrder);
+            DtoOrderPresentation dtoOrderPresentation = mapper.Map<Order, DtoOrderPresentation>(createOrder);
+            return CreatedAtAction(nameof(Get), new { id = createOrder.Id }, dtoOrderPresentation);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using entiti;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,12 +17,12 @@ namespace repository
         {
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
-            return order;
+            return await GetOrderById(order.Id);
         }
 
         public async Task<Order> GetOrderById(int id)
         {
-            Order order = await _context.Orders.FindAsync(id);
+            Order order = await _context.Orders.AsNoTracking().FirstOrDefaultAsync(o => o.Id == id);
             return order;
         }
     }

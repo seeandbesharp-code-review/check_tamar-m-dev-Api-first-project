@@ -25,19 +25,19 @@ namespace service
             return await userData.CreateUser(user);
         }
 
-        public async Task<User> LoginUser(logUser logUser)
+        public async Task<User> LoginUser(User logUser)
         {
             return await userData.LoginUser(logUser);
         }
 
-        public async Task ChangeUser(int id, User user)
+        public async Task ChangeUser(User user)
         {
             int score = Core.EvaluatePassword(user.Password).Score;
             if (score < 3)
             {
                 throw new Exception("bad password");
             }
-            await userData.ChangeUser(id, user);
+            await userData.ChangeUser(user);
         }
     }
 

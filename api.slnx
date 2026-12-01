@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="api/api.csproj" />
+  <Project Path="DTOs/DTOs.csproj" Id="285a26cc-60df-4d11-99e8-765ff809abd5" />
   <Project Path="entiti/entiti.csproj" />
   <Project Path="repository/repository.csproj" />
   <Project Path="service/service.csproj" />

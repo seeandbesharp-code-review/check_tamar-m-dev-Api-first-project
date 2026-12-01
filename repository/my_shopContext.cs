@@ -34,9 +34,23 @@ public partial class my_shopContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Order>()
-    .Property(e => e.Sum)
-    .HasPrecision(18, 2);
+            .Property(e => e.Sum)
+            .HasPrecision(18, 2);
+        modelBuilder.Entity<Order>()
+    .Navigation(o => o.User)
+    .AutoInclude();
 
+        modelBuilder.Entity<Order>()
+            .Navigation(o => o.OrderItems)
+            .AutoInclude();
+
+        modelBuilder.Entity<OrderItem>()
+            .Navigation(oi => oi.Product)
+            .AutoInclude();
+
+        modelBuilder.Entity<Product>()
+            .Navigation(p => p.Category)
+            .AutoInclude();
         modelBuilder.Entity<Product>()
             .Property(e => e.Price)
             .HasPrecision(18, 2);
@@ -51,6 +65,12 @@ public partial class my_shopContext : DbContext
 
         modelBuilder.Entity<OrderItem>(entity =>
         {
+            entity.ToTable("order_item", "dbo");
+            entity.Property(e => e.OrderId)
+                .HasColumnName("order_id");
+
+            entity.Property(e => e.ProductId)
+                .HasColumnName("product_id");
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_order_item_order");
@@ -62,6 +82,8 @@ public partial class my_shopContext : DbContext
 
         modelBuilder.Entity<Product>(entity =>
         {
+            entity.Property(e => e.CategoryId)
+                .HasColumnName("category_id");
             entity.HasOne(d => d.Category).WithMany(p => p.Products)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_products_categories");

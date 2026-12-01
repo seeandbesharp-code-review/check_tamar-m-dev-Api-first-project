@@ -14,12 +14,15 @@ namespace repository
         {
             var query = _context.Products.Where(product =>
             (description == null ? (true) : (product.Description.Contains(description)))
-          && ((minPrice == null) ? (true) : (product.Price >= minPrice))
-          && ((maxPrice == null) ? (true) : (product.Price <= maxPrice))
+          && ((minPrice == 0) ? (true) : (product.Price >= minPrice))
+          && ((maxPrice == 0) ? (true) : (product.Price <= maxPrice))
           && ((categoryIds.Length == 0) ? (true) : (categoryIds.Contains(product.CategoryId))))
              .OrderBy(product => product.Price);
-            List<Product> products = await query.Skip((position-1)*skip)
-                .Take(skip).Include(p => p.Category).ToListAsync();
+            List<Product> products = await query
+                .Include(p => p.Category)
+                .Skip((position-1)*skip)
+                .Take(skip)
+                .ToListAsync();
             var total = await query.CountAsync();
             return (products, total);
         }

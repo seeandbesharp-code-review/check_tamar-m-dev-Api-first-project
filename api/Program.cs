@@ -9,10 +9,10 @@ namespace api
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Logging.AddFilter(
-    "Microsoft.AspNetCore.StaticFiles",
-    LogLevel.Debug);
+            "Microsoft.AspNetCore.StaticFiles",
+            LogLevel.Debug);
             // Add services to the container.
-
+            builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
@@ -28,7 +28,7 @@ namespace api
             builder.Services.AddScoped<IOrderRepository, OrderRepository>();
             builder.Services.AddScoped<ICategoryRepositpry, CategoryRepositpry>();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
+            //builder.Host.UseNLog();
 
             var app = builder.Build();
 
@@ -36,7 +36,6 @@ namespace api
 
             app.UseStaticFiles();
 
-            // חשוב: הניתוב חייב לבוא אחרי הקבצים הסטטיים
             app.UseRouting();
 
             if (app.Environment.IsDevelopment())
@@ -44,10 +43,9 @@ namespace api
                 app.MapOpenApi();
                 app.UseSwagger();
 
-                app.UseSwaggerUI(options =>
-                {
-                    options.SwaggerEndpoint("/openapi/v1.json", "v1");
-                });
+                app.UseSwagger();
+
+                app.UseSwaggerUI();
             }
 
             app.UseAuthorization();

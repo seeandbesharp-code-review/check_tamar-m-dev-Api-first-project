@@ -22,12 +22,12 @@ namespace repository
             return user;
         }
 
-        public async Task<User> LoginUser(logUser logUser)
+        public async Task<User> LoginUser(User logUser)
         {
-            return await _context.Users.FirstOrDefaultAsync(u => u.Email == logUser.email && u.Password == logUser.password);
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == logUser.Email && u.Password == logUser.Password);
         }
 
-        public async Task ChangeUser(int id, User user)
+        public async Task ChangeUser(User user)
         {
             _context.Users.Update(user);
             await _context.SaveChangesAsync();

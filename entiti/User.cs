@@ -10,10 +10,8 @@ namespace entiti;
 public partial class User
 {
     public int Id { get; set; }
-    [EmailAddress][Required]
     public string Email { get; set; }
     public string Name { get; set; }
-    [Required]
     public string Password { get; set; }
     public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }
