@@ -23,6 +23,7 @@ namespace Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<DtoUserById>> Get(int id)
         {
+            //GET with an id that doesn't exist got no answer: what happens here when the user is null? The assignment asks for NotFound (or NoContent)
             User user = await userService.GetUsersById(id);
             DtoUserById dtoUser = mapper.Map<User, DtoUserById>(user);
             if (dtoUser != null)
@@ -64,6 +65,8 @@ namespace Controllers
             int passwordScore = await passwordService.CheckPassword(user.Password);
             if (passwordScore < 3)
                 return BadRequest("the password is not strong enough");
+            //fix: Keep the id from the route, otherwise the updated user is saved without it
+            user.Id = id;
             await userService.ChangeUser(user);
             return Ok();
         }
