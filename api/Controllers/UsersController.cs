@@ -39,6 +39,7 @@ namespace Controllers
         {
             User user = mapper.Map<DtoUserById, User>(dtoUser);
             int passwordScore = await passwordService.CheckPassword(user.Password);
+            //The assignment asks to keep the password strength parameter in appsettings and read it with IConfiguration, not to write it in the code
             if (passwordScore < 3)
                 return BadRequest("the password is not strong enough");
             User createUser = await userService.CreateUser(user);
@@ -63,6 +64,7 @@ namespace Controllers
         {
             User user = mapper.Map<DtoUser, User>(dtoUser);
             int passwordScore = await passwordService.CheckPassword(user.Password);
+            //The assignment asks to keep the password strength parameter in appsettings and read it with IConfiguration, not to write it in the code
             if (passwordScore < 3)
                 return BadRequest("the password is not strong enough");
             //fix: Keep the id from the route, otherwise the updated user is saved without it
